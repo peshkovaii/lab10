@@ -1,0 +1,25 @@
+digraph G { graph [bgcolor="white",fontname="DejaVu Sans",fontsize=20,pad=.3,nodesep=.5,ranksep=.8,labelloc=t]; node [fontname="DejaVu Sans",fontsize=11,color="#34495e"]; edge [fontname="DejaVu Sans",fontsize=10,color="#34495e",arrowsize=.8];
+graph [label="Диаграмма прецедентов",rankdir=LR];
+node [shape=box,style=filled,fillcolor="#f4f7fa"];
+research [label="«actor»
+Научный сотрудник"]; lecturer [label="«actor»
+Преподаватель"]; dean [label="«actor»
+Декан"]; student [label="«actor»
+Студент"];
+{rank=same;research;lecturer;dean;student;}
+lecturer -> research [arrowhead=empty,constraint=false];
+dean -> lecturer [arrowhead=empty,constraint=false];
+subgraph cluster_system {
+ label="Университетская информационная система"; color="#34495e"; style=rounded; fontname="DejaVu Sans"; fontsize=14;
+ node [shape=ellipse,fillcolor="#edf4fb",width=3.5,height=.62];
+ uc1 [label="UC1. Добавить подразделение"];
+ uc2 [label="UC2. Добавить научного сотрудника"];
+ uc3 [label="UC3. Просмотреть состав подразделения"];
+ uc4 [label="UC4. Создать учебный курс"];
+ uc5 [label="UC5. Участвовать в научном проекте"];
+ uc6 [label="UC6. Записаться на учебный курс"];
+ {rank=same;uc1;uc2;uc3;uc4;uc5;uc6;}
+ uc5 -> uc4 -> uc1 -> uc2 -> uc3 -> uc6 [style=invis];
+}
+research -> uc5 [dir=none]; lecturer -> uc4 [dir=none]; dean -> uc1 [dir=none]; dean -> uc2 [dir=none]; dean -> uc3 [dir=none]; student -> uc6 [dir=none];
+}

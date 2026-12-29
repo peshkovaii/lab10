@@ -1,0 +1,21 @@
+digraph G { graph [bgcolor="white",fontname="DejaVu Sans",fontsize=20,pad=.3,nodesep=.5,ranksep=.8,labelloc=t]; node [fontname="DejaVu Sans",fontsize=11,color="#34495e"]; edge [fontname="DejaVu Sans",fontsize=10,color="#34495e",arrowsize=.8];
+graph [label="UC6 — Записаться на учебный курс",rankdir=TB];
+node [shape=box,style="rounded,filled",fillcolor="#edf4fb",margin=".2,.12"];
+start [shape=circle,label="",width=.22,fixedsize=true,fillcolor="#263747",style=filled];
+choose [label="Студент выбирает курс"];
+request [label="Запросить запись на курс"];
+already [shape=diamond,label="Студент уже записан?",style=filled,fillcolor="#fff3d6"];
+space [shape=diamond,label="Есть свободное место?",style=filled,fillcolor="#fff3d6"];
+duplicate [label="Вернуть ALREADY_ENROLLED"];
+full [label="Вернуть NO_PLACES"];
+create [label="Создать Enrollment"];
+add [label="Добавить запись в список курса"];
+success [label="Вернуть SUCCESS"];
+merge [shape=diamond,label="",height=.23,width=.38,fixedsize=true,style=filled,fillcolor="white"];
+result [label="Показать результат записи"];
+end [shape=doublecircle,label="",width=.24,fixedsize=true,fillcolor="#263747",style=filled];
+start->choose->request->already;
+already->duplicate [label="да"]; already->space [label="нет"];
+space->create [label="да"]; space->full [label="нет"]; create->add->success;
+duplicate->merge; full->merge;success->merge;merge->result->end;
+}

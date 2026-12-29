@@ -1,0 +1,24 @@
+@startuml
+title Диаграмма прецедентов
+left to right direction
+actor "Научный сотрудник" as Researcher
+actor "Преподаватель" as Teacher
+actor "Декан" as Dean
+actor "Студент" as Student
+Researcher <|-- Teacher
+Teacher <|-- Dean
+rectangle "Университетская информационная система" {
+  usecase "UC1. Добавить подразделение" as UC1
+  usecase "UC2. Добавить научного сотрудника" as UC2
+  usecase "UC3. Просмотреть состав подразделения" as UC3
+  usecase "UC4. Создать учебный курс" as UC4
+  usecase "UC5. Участвовать в научном проекте" as UC5
+  usecase "UC6. Записаться на учебный курс" as UC6
+}
+Dean -- UC1
+Dean -- UC2
+Dean -- UC3
+Teacher -- UC4
+Researcher -- UC5
+Student -- UC6
+@enduml

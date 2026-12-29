@@ -1,0 +1,111 @@
+@startuml
+title Диаграмма классов после реинжиниринга
+skinparam classAttributeIconSize 0
+hide empty members
+abstract class Employee {
+  -id : String
+  -name : String
+  #Employee(String, String)
+  +getId() : String
+  +getName() : String
+}
+class ResearchAssociate {
+  -researchArea : String
+  +ResearchAssociate(String, String, String)
+  +getResearchArea() : String
+  +joinProject(Project, String) : boolean
+}
+class Lecturer {
+  +Lecturer(String, String, String)
+  +createCourse(Institute, String, int) : Course
+}
+class Dean {
+  +Dean(String, String, String)
+  +addInstitute(Faculty, Institute) : void
+  +addResearchAssociate(Institute, ResearchAssociate) : void
+  +viewStaff(Institute) : List<ResearchAssociate>
+}
+class Faculty {
+  -name : String
+  -dean : Dean
+  -institutes : List<Institute>
+  +Faculty(String, Dean)
+  +addInstitute(Institute) : void
+  +getDean() : Dean
+  +getInstitutes() : List<Institute>
+  +getName() : String
+}
+class Institute {
+  -name : String
+  -staff : List<ResearchAssociate>
+  -courses : List<Course>
+  +Institute(String)
+  +addCourse(Course) : void
+  +addResearchAssociate(ResearchAssociate) : void
+  +getCourses() : List<Course>
+  +getName() : String
+  +getStaff() : List<ResearchAssociate>
+}
+class Course {
+  -title : String
+  -lecturer : Lecturer
+  -capacity : int
+  -enrollments : List<Enrollment>
+  +Course(String, Lecturer, int)
+  +enroll(Student) : EnrollmentResult
+  +getCapacity() : int
+  +getEnrollments() : List<Enrollment>
+  +getLecturer() : Lecturer
+  +getTitle() : String
+  -hasCapacity() : boolean
+  -hasEnrollment(Student) : boolean
+}
+class Student {
+  -id : String
+  -name : String
+  +Student(String, String)
+  +enrollIn(Course) : EnrollmentResult
+  +getId() : String
+  +getName() : String
+}
+class Enrollment {
+  -student : Student
+  +Enrollment(Student)
+  +getStudent() : Student
+}
+class Project {
+  -title : String
+  -participants : List<Participation>
+  +Project(String)
+  +addParticipant(ResearchAssociate, String) : boolean
+  +getParticipants() : List<Participation>
+  +getTitle() : String
+}
+class Participation {
+  -employee : ResearchAssociate
+  -role : String
+  +Participation(ResearchAssociate, String)
+  +getEmployee() : ResearchAssociate
+  +getRole() : String
+}
+enum EnrollmentResult {
+  SUCCESS
+  ALREADY_ENROLLED
+  NO_PLACES
+}
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+Lecturer <|-- Dean
+Faculty "0..*" --> "1" Dean : dean
+Faculty "0..*" o-- "0..*" Institute : institutes
+Institute "0..*" o-- "0..*" ResearchAssociate : staff
+Institute "0..*" o-- "0..*" Course : courses
+Course "0..*" --> "1" Lecturer : lecturer
+Course "1" *-- "0..*" Enrollment : enrollments
+Enrollment "0..*" --> "1" Student : student
+Project "1" *-- "0..*" Participation : participants
+Participation "0..*" --> "1" ResearchAssociate : employee
+Student ..> Course : enrollIn
+Course ..> EnrollmentResult
+Student ..> EnrollmentResult
+@enduml

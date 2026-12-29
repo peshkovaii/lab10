@@ -1,0 +1,59 @@
+@startuml
+title Проектная диаграмма классов (до реинжиниринга)
+skinparam classAttributeIconSize 0
+hide empty members
+abstract class Employee {
+  -id : String
+  -name : String
+}
+class ResearchAssociate {
+  -researchArea : String
+  +joinProject(Project, String) : boolean
+}
+class Lecturer {
+  +createCourse(Institute, String, int) : Course
+}
+class Dean {
+  +addInstitute(Faculty, Institute) : void
+  +addResearchAssociate(Institute, ResearchAssociate) : void
+  +viewStaff(Institute) : List<ResearchAssociate>
+}
+class Faculty {
+  -name : String
+  +addInstitute(Institute) : void
+}
+class Institute {
+  -name : String
+  +addResearchAssociate(ResearchAssociate) : void
+  +addCourse(Course) : void
+  +getStaff() : List<ResearchAssociate>
+}
+class Course {
+  -title : String
+  -capacity : int
+  +enroll(Student) : boolean
+}
+class Student {
+  -id : String
+  -name : String
+  +enrollIn(Course) : boolean
+}
+class Project {
+  -title : String
+  +addParticipant(ResearchAssociate, String) : boolean
+}
+class Participation {
+  -role : String
+}
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+Lecturer <|-- Dean
+Faculty "0..*" --> "1" Dean : dean
+Faculty "0..*" o-- "0..*" Institute : institutes
+Institute "0..*" o-- "0..*" ResearchAssociate : staff
+Institute "0..*" o-- "0..*" Course : courses
+Course "0..*" --> "1" Lecturer : lecturer
+Course "0..*" -- "0..*" Student : enrollment
+Project "1" *-- "0..*" Participation : participants
+Participation "0..*" --> "1" ResearchAssociate : employee
+@enduml

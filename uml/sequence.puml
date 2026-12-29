@@ -1,0 +1,26 @@
+@startuml
+title UC6 — Записаться на учебный курс
+actor "Студент" as A
+participant "student : Student" as S
+participant "course : Course" as C
+A -> S : enrollIn(course)
+activate S
+S -> C : enroll(student)
+activate C
+C -> C : hasEnrollment(student)
+alt Уже записан
+    C --> S : ALREADY_ENROLLED
+else Не записан
+    C -> C : hasCapacity()
+    alt Нет мест
+        C --> S : NO_PLACES
+    else Есть место
+        create participant "enrollment : Enrollment" as E
+        C -> E : Enrollment(student)
+        C --> S : SUCCESS
+    end
+end
+deactivate C
+S --> A : EnrollmentResult
+deactivate S
+@enduml
